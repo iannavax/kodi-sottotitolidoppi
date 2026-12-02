@@ -700,7 +700,7 @@ With <strong>Finite le richieste gratuite, passa a un altro servizio con la chia
 </ul>
 <hr />
 <h2 id="18-kodi-installazione-e-uso">18. Kodi: installazione e uso</h2>
-<p>L'add-on <strong>Sottotitoli Doppi per Kodi</strong> crea sottotitoli con <strong>due righe</strong>: sopra la frase originale, sotto la traduzione nella tua lingua, in un altro colore. Prende i sottotitoli originali da dove li trova (dentro il film, anche in streaming .mkv; da un file accanto al video; da OpenSubtitles o SubDL) e, se non ce ne sono, ascolta l'audio e li scrive con Whisper. Funziona su <strong>Kodi 19 e successivi</strong> (Windows, Mac, Linux, box Android, Fire TV).</p>
+<p>L'add-on <strong>Sottotitoli Doppi per Kodi</strong> crea sottotitoli con <strong>due righe</strong>: sopra la frase originale, sotto la traduzione nella tua lingua, in un altro colore. Prende i sottotitoli originali da dove li trova (dentro il film, anche in streaming: .mkv, .mp4, HLS, DASH; da un file accanto al video; da OpenSubtitles o SubDL) e, se non ce ne sono, ascolta l'audio e li scrive con Whisper. Funziona su <strong>Kodi 19 e successivi</strong> (Windows, Mac, Linux, box Android, Fire TV).</p>
 <p>Gli add-on del repository:</p>
 <ul>
 <li><strong>Sottotitoli Doppi</strong> (<code>script.sottotitolidoppi</code>): l'add-on vero e proprio;</li>
@@ -736,6 +736,7 @@ With <strong>Finite le richieste gratuite, passa a un altro servizio con la chia
 <li><strong>In automatico</strong>: <strong>Generale → Quando parte un video</strong> = <em>chiedi</em> (di serie), <em>sempre</em> o <em>mai</em>. I video sotto i 15 minuti, la TV in diretta e i film già nella tua lingua vengono ignorati. Le risposte restano ricordate: rivedere un film non costa niente.</li>
 <li><strong>Dal menu dei sottotitoli del lettore</strong>, durante il film: <strong>Sottotitoli → Scarica → Sottotitoli Doppi</strong>, poi scegli quale originale tradurre.</li>
 <li><strong>Dal menu dell'add-on</strong> (<strong>Add-on → Add-on programmi → Sottotitoli Doppi</strong> mentre il film va): crea i sottotitoli doppi, scegli originale e traduzione, salva i .srt, rifai trascrizione o traduzione, esporta/importa il testo per tradurlo con una chat.</li>
+<li><strong>Il film ha già i sottotitoli nella lingua originale e nella tua</strong> (per esempio un anime con giapponese e italiano dentro il video): <strong>Crea i sottotitoli doppi</strong> mette l'italiano del video sotto al giapponese così com'è, già in fase, senza traduzione automatica. Per scegliere tu le due tracce: menu dell'add-on → <strong>Unisci due sottotitoli del video…</strong> → prima l'originale (sopra), poi la traduzione (sotto). Vale anche per i video in streaming (Fen, The Crew, Real-Debrid…), dalla versione 1.13.</li>
 </ul>
 
 <h3 id="18-4-senza-sottotitoli">Film senza sottotitoli: trascrizione dell'audio</h3>
@@ -750,7 +751,8 @@ With <strong>Finite le richieste gratuite, passa a un altro servizio con la chia
 <ul>
 <li><strong>«Installa da file zip» è grigio o rifiuta il file</strong>: attiva <em>Sorgenti sconosciute</em> (punto 1 dell'installazione).</li>
 <li><strong>La sorgente non si apre</strong>: controlla di aver scritto l'indirizzo esattamente, con <code>https://</code> e la <code>/</code> finale; oppure usa l'installazione da zip qui sopra.</li>
-<li><strong>«Non trovo sottotitoli originali»</strong>: menu dell'add-on → <strong>Scegli i sottotitoli originali…</strong>, oppure attiva la trascrizione. <strong>Controlla i sottotitoli dentro il video</strong> mostra cosa c'è nel film (i sottotitoli a immagini, PGS/VobSub, non si possono leggere).</li>
+<li><strong>«Non trovo sottotitoli originali»</strong>: menu dell'add-on → <strong>Scegli i sottotitoli originali…</strong>, oppure attiva la trascrizione. <strong>Controlla i sottotitoli dentro il video</strong> mostra cosa c'è nel film (i sottotitoli a immagini, PGS/VobSub, non si possono leggere; nemmeno quelli degli streaming protetti, come Netflix).</li>
+<li><strong>«Video in streaming non .mkv: i sottotitoli dentro il file non si possono leggere»</strong>: lo diceva la versione 1.12 e precedenti. Aggiorna l'add-on alla 1.13 (<strong>Add-on → I miei add-on → Sottotitoli Doppi → Aggiorna</strong>): legge anche gli streaming .mp4, HLS e DASH e gli indirizzi senza «.mkv» in fondo.</li>
 <li><strong>Sottotitoli fuori sincrono</strong>: lascia acceso <strong>Trascrizione → Metti in fase con l'audio i sottotitoli scaricati</strong> (serve ffmpeg) o scegli un'altra versione dall'elenco.</li>
 <li><strong>Traduce con Google invece che con Gemini</strong>: la quota gratuita del giorno è finita; aggiungi la chiave di un altro servizio gratuito (Groq, Mistral, OpenRouter) o aspetta il giorno dopo.</li>
 <li><strong>Per segnalare un problema</strong>: nel file <code>kodi.log</code> le righe che iniziano con <code>[Sottotitoli Doppi]</code> dicono cosa ha fatto l'add-on e perché (Windows: <code>%APPDATA%\Kodi\kodi.log</code>; oppure l'add-on <em>Kodi Logfile Uploader</em>).</li>
@@ -765,6 +767,7 @@ With <strong>Finite le richieste gratuite, passa a un altro servizio con la chia
 <li><strong>Install from repository → Sottotitoli Doppi (repository)</strong> → <strong>Subtitle service add-ons → Sottotitoli Doppi</strong> (it also installs the main add-on; SubDL is optional).</li>
 <li>Add-on settings: <strong>Generale → Traduci in</strong> (target language); <strong>Traduzione → Servizio</strong> = <code>google</code> (no key) or <code>gemini</code> with a free key from aistudio.google.com/apikey.</li>
 <li>Play a film with original-language subtitles and answer <strong>Sì</strong> (yes), or use <strong>Subtitles → Download → Sottotitoli Doppi</strong>. For films without subtitles: a free Groq key and ffmpeg, then turn on automatic transcription.</li>
+<li>Film with both the original and your language inside (e.g. Japanese + Italian): it merges them as they are, in sync. To pick the two tracks yourself: add-on menu → <strong>Unisci due sottotitoli del video…</strong> (works with streamed .mkv, .mp4, HLS and DASH since 1.13).</li>
 </ol>
 <hr />
 <h2 id="whats-new">What's new</h2>
