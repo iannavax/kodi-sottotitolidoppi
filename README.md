@@ -11,6 +11,7 @@
 <blockquote>
 <p><strong>Interface language.</strong> The extension's menus are in Italian. Tick <strong>Interfaccia in questa lingua</strong> (<em>interface in this language</em>) under <strong>Traduci in</strong> (<em>translate into</em>) in the popup and the whole interface — popup, cards, pages — is shown in the language you translate into (translated once with Google Translate and remembered). In this guide buttons are written as they appear in Italian, in <strong>bold</strong>, followed by their meaning.</p>
 </blockquote>
+<p><strong>📺 Kodi?</strong> Questo repository contiene anche l'add-on <strong>Sottotitoli Doppi per Kodi</strong> (film e serie con l'originale e la traduzione sotto): come installarlo e farlo funzionare è nella <a href="#18-kodi-installazione-e-uso">sezione 18</a>. <em>(Kodi add-on: install and setup in <a href="#18-kodi-installazione-e-uso">section 18</a>.)</em></p>
 <hr />
 <h2 id="contents">Contents</h2>
 <ol>
@@ -31,6 +32,7 @@
 <li><a href="#15-a-translation-model-on-your-own-computer">A translation model on your own computer</a></li>
 <li><a href="#16-troubleshooting">Troubleshooting</a></li>
 <li><a href="#17-privacy">Privacy</a></li>
+<li><a href="#18-kodi-installazione-e-uso">Kodi: installazione e uso (Kodi add-on: install and setup)</a></li>
 </ol>
 <hr />
 <h2 id="1-what-it-does">1. What it does</h2>
@@ -696,6 +698,78 @@ With <strong>Finite le richieste gratuite, passa a un altro servizio con la chia
 <li>Text is only sent to the services you choose (Google, Gemini, Groq…). On free plans some services (e.g. Gemini) may use the text to improve their models.</li>
 <li>The yt-dlp helper downloads audio only to transcribe it and deletes it straight away.</li>
 </ul>
+<hr />
+<h2 id="18-kodi-installazione-e-uso">18. Kodi: installazione e uso</h2>
+<p>L'add-on <strong>Sottotitoli Doppi per Kodi</strong> crea sottotitoli con <strong>due righe</strong>: sopra la frase originale, sotto la traduzione nella tua lingua, in un altro colore. Prende i sottotitoli originali da dove li trova (dentro il film, anche in streaming: .mkv, .mp4, HLS, DASH; da un file accanto al video; da OpenSubtitles o SubDL) e, se non ce ne sono, ascolta l'audio e li scrive con Whisper. Funziona su <strong>Kodi 19 e successivi</strong> (Windows, Mac, Linux, box Android, Fire TV).</p>
+<p>Gli add-on del repository:</p>
+<ul>
+<li><strong>Sottotitoli Doppi</strong> (<code>script.sottotitolidoppi</code>): l'add-on vero e proprio;</li>
+<li><strong>Sottotitoli Doppi</strong> per il lettore (<code>service.subtitles.sottotitolidoppi</code>): la voce nel menu <em>Sottotitoli → Scarica</em> durante il film;</li>
+<li><strong>SubDL</strong> (<code>service.subtitles.subdl</code>, facoltativo): sottotitoli da subdl.com nella stessa finestra.</li>
+</ul>
+
+<h3 id="18-1-installazione">Installazione dal repository (consigliata: poi si aggiorna da solo)</h3>
+<ol>
+<li>In Kodi: <strong>Impostazioni → Sistema → Add-on</strong> e attiva <strong>Sorgenti sconosciute</strong> (conferma l'avviso).</li>
+<li><strong>Impostazioni → File manager → Aggiungi sorgente</strong> → <em>&lt;Nessuno&gt;</em> e scrivi l'indirizzo<br><code>https://iannavax.github.io/kodi-sottotitolidoppi/</code><br>Come nome metti per esempio <code>sottotitolidoppi</code>, poi <strong>OK</strong>.</li>
+<li><strong>Impostazioni → Add-on → Installa da file zip</strong> → <code>sottotitolidoppi</code> → <code>repository.sottotitolidoppi-1.0.0.zip</code>. In alto a destra compare «Add-on installato».</li>
+<li><strong>Impostazioni → Add-on → Installa da repository → Sottotitoli Doppi (repository)</strong>:
+<ul>
+<li><strong>Servizi sottotitoli → Sottotitoli Doppi → Installa</strong>: installa anche l'add-on principale (gli serve);</li>
+<li>se non compare da solo: <strong>Add-on programmi → Sottotitoli Doppi → Installa</strong>;</li>
+<li>facoltativo: <strong>Servizi sottotitoli → SubDL → Installa</strong>.</li>
+</ul></li>
+</ol>
+<p><strong>Aggiornamenti</strong>: arrivano da soli dal repository. Se vuoi farlo subito: <strong>Add-on → I miei add-on → Sottotitoli Doppi → Aggiorna</strong>. Impostazioni, traduzioni e trascrizioni salvate restano. Non disinstallare l'add-on per aggiornarlo.</p>
+<p><strong>Senza internet su Kodi</strong> (o se l'indirizzo non risponde): scarica da questo repository gli zip delle cartelle <a href="script.sottotitolidoppi/"><code>script.sottotitolidoppi</code></a> e <a href="service.subtitles.sottotitolidoppi/"><code>service.subtitles.sottotitolidoppi</code></a> (la versione più alta), copiali su una chiavetta e installali con <strong>Installa da file zip</strong>, prima <code>script…</code> e poi <code>service.subtitles…</code>. Così però gli aggiornamenti non arrivano da soli.</p>
+
+<h3 id="18-2-primi-passi">Primi passi (5 minuti)</h3>
+<ol>
+<li>Apri le impostazioni: <strong>Add-on → Add-on programmi → Sottotitoli Doppi</strong> → tasto menu (o clic destro) → <strong>Impostazioni</strong>.</li>
+<li><strong>Generale → Traduci in</strong>: la tua lingua (oppure <em>kodi</em> per usare quella di Kodi).</li>
+<li><strong>Traduzione → Servizio</strong>: <code>google</code> funziona subito, senza chiavi. Meglio (gratis): crea una chiave su <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>, scegli <code>gemini</code> e incolla la chiave in <strong>Chiave Gemini</strong>.</li>
+<li>Fai partire un film o un episodio che ha i sottotitoli nella lingua originale. Dopo pochi secondi l'add-on chiede se vuoi i sottotitoli doppi (<strong>Sì</strong>, <strong>No</strong>, <strong>Sempre per la serie…</strong>); rispondi <strong>Sì</strong>. In alto a destra una barra dice cosa sta facendo; finché c'è, non serve farlo ripartire.</li>
+</ol>
+
+<h3 id="18-3-uso">Come si usa</h3>
+<ul>
+<li><strong>In automatico</strong>: <strong>Generale → Quando parte un video</strong> = <em>chiedi</em> (di serie), <em>sempre</em> o <em>mai</em>. I video sotto i 15 minuti, la TV in diretta e i film già nella tua lingua vengono ignorati. Le risposte restano ricordate: rivedere un film non costa niente.</li>
+<li><strong>Dal menu dei sottotitoli del lettore</strong>, durante il film: <strong>Sottotitoli → Scarica → Sottotitoli Doppi</strong>, poi scegli quale originale tradurre.</li>
+<li><strong>Dal menu dell'add-on</strong> (<strong>Add-on → Add-on programmi → Sottotitoli Doppi</strong> mentre il film va): crea i sottotitoli doppi, scegli originale e traduzione, salva i .srt, rifai trascrizione o traduzione, esporta/importa il testo per tradurlo con una chat.</li>
+<li><strong>Il film ha già i sottotitoli nella lingua originale e nella tua</strong> (per esempio un anime con giapponese e italiano dentro il video): <strong>Crea i sottotitoli doppi</strong> mette l'italiano del video sotto al giapponese così com'è, già in fase, senza traduzione automatica. Per scegliere tu le due tracce: menu dell'add-on → <strong>Unisci due sottotitoli del video…</strong> → prima l'originale (sopra), poi la traduzione (sotto). Vale anche per i video in streaming (Fen, The Crew, Real-Debrid…), dalla versione 1.13.</li>
+</ul>
+
+<h3 id="18-4-senza-sottotitoli">Film senza sottotitoli: trascrizione dell'audio</h3>
+<ol>
+<li>Crea una chiave gratuita su <a href="https://console.groq.com/keys">console.groq.com/keys</a> e incollala in <strong>Traduzione → Chiave Groq</strong>.</li>
+<li>Installa <strong>ffmpeg</strong> sul dispositivo di Kodi, poi <strong>chiudi e riapri Kodi</strong>: Windows: Start → <code>cmd</code> → <code>winget install ffmpeg</code>; Mac: Terminale → <code>brew install ffmpeg</code> (se manca <code>brew</code>, prima Homebrew da brew.sh); Linux: <code>sudo apt install ffmpeg</code>. L'add-on lo cerca da solo anche dove Kodi non guarda (Homebrew, winget…); se è in un'altra cartella, indicala in <strong>Trascrizione → Percorso di ffmpeg</strong>. Sui box Android, Fire TV e Google TV la trascrizione non si può fare (Kodi lì non può avviare ffmpeg): usa i sottotitoli esistenti.</li>
+<li>Attiva <strong>Trascrizione → In automatico, se mancano i sottotitoli, trascrivi l'audio</strong>.</li>
+</ol>
+<p><strong>SubDL</strong> (tantissimi sottotitoli di film e serie): registrati su <a href="https://subdl.com">subdl.com</a>, prendi la chiave gratuita nella pagina API e scrivila in <strong>Trascrizione → Chiave di SubDL</strong>.</p>
+
+<h3 id="18-5-problemi">Se qualcosa non va</h3>
+<ul>
+<li><strong>«Installa da file zip» è grigio o rifiuta il file</strong>: attiva <em>Sorgenti sconosciute</em> (punto 1 dell'installazione).</li>
+<li><strong>La sorgente non si apre</strong>: controlla di aver scritto l'indirizzo esattamente, con <code>https://</code> e la <code>/</code> finale; oppure usa l'installazione da zip qui sopra.</li>
+<li><strong>«Non trovo sottotitoli originali»</strong>: menu dell'add-on → <strong>Scegli i sottotitoli originali…</strong>, oppure attiva la trascrizione. <strong>Controlla i sottotitoli dentro il video</strong> mostra cosa c'è nel film (i sottotitoli a immagini, PGS/VobSub, non si possono leggere; nemmeno quelli degli streaming protetti, come Netflix).</li>
+<li><strong>«Video in streaming non .mkv: i sottotitoli dentro il file non si possono leggere»</strong>: lo diceva la versione 1.12 e precedenti. Aggiorna l'add-on alla 1.13 (<strong>Add-on → I miei add-on → Sottotitoli Doppi → Aggiorna</strong>): legge anche gli streaming .mp4, HLS e DASH e gli indirizzi senza «.mkv» in fondo.</li>
+<li><strong>«ffmpeg non trovato»</strong> anche se l'hai installato: aggiorna l'add-on alla 1.13.1 (lo cerca anche nelle cartelle di Homebrew e winget), chiudi e riapri Kodi. Menu dell'add-on → <strong>Controlla i sottotitoli dentro il video</strong>: la riga «ffmpeg» dice dove l'ha trovato o cosa fare sul tuo sistema.</li>
+<li><strong>Sottotitoli fuori sincrono</strong>: lascia acceso <strong>Trascrizione → Metti in fase con l'audio i sottotitoli scaricati</strong> (serve ffmpeg) o scegli un'altra versione dall'elenco.</li>
+<li><strong>Traduce con Google invece che con Gemini</strong>: la quota gratuita del giorno è finita; aggiungi la chiave di un altro servizio gratuito (Groq, Mistral, OpenRouter) o aspetta il giorno dopo.</li>
+<li><strong>Per segnalare un problema</strong>: nel file <code>kodi.log</code> le righe che iniziano con <code>[Sottotitoli Doppi]</code> dicono cosa ha fatto l'add-on e perché (Windows: <code>%APPDATA%\Kodi\kodi.log</code>; oppure l'add-on <em>Kodi Logfile Uploader</em>).</li>
+</ul>
+<p>La guida completa dell'add-on (tutte le impostazioni) è dentro l'add-on stesso: file <code>LEGGIMI.md</code> e <code>GUIDE.en.md</code> nello zip.</p>
+
+<h3 id="18-6-english">In short, in English</h3>
+<ol>
+<li>Kodi: <strong>Settings → System → Add-ons → Unknown sources</strong> on.</li>
+<li><strong>Settings → File manager → Add source</strong>: <code>https://iannavax.github.io/kodi-sottotitolidoppi/</code></li>
+<li><strong>Settings → Add-ons → Install from zip file</strong> → that source → <code>repository.sottotitolidoppi-1.0.0.zip</code></li>
+<li><strong>Install from repository → Sottotitoli Doppi (repository)</strong> → <strong>Subtitle service add-ons → Sottotitoli Doppi</strong> (it also installs the main add-on; SubDL is optional).</li>
+<li>Add-on settings: <strong>Generale → Traduci in</strong> (target language); <strong>Traduzione → Servizio</strong> = <code>google</code> (no key) or <code>gemini</code> with a free key from aistudio.google.com/apikey.</li>
+<li>Play a film with original-language subtitles and answer <strong>Sì</strong> (yes), or use <strong>Subtitles → Download → Sottotitoli Doppi</strong>. For films without subtitles: a free Groq key and ffmpeg, then turn on automatic transcription.</li>
+<li>Film with both the original and your language inside (e.g. Japanese + Italian): it merges them as they are, in sync. To pick the two tracks yourself: add-on menu → <strong>Unisci due sottotitoli del video…</strong> (works with streamed .mkv, .mp4, HLS and DASH since 1.13).</li>
+</ol>
 <hr />
 <h2 id="whats-new">What's new</h2>
 <ul>
